@@ -1,5 +1,3 @@
-# Supporting a new language (classic)
-
 In order for match-up to support a new language, you must define a suitable
 pattern for `b:match_words`.  
 If your language has a
