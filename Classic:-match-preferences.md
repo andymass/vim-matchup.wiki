@@ -14,10 +14,10 @@ Currently, all supported preferences are indicators specified with 0 and 1.
 * tagnameonly: only highlight the name of the tag, not any attributes.
 * classic_textobj: when using `i%` and `a%`, match-up tries to be smarter about selection.  This is called a filetype quirk, or a hard-coded special behavioral pattern.  This preference disables the special handling.  The default is most likely good for you.
 
-# html
+## html
 
 * nolists: do not specially match `<li>` and similar in html, i.e., treat these as normal tags.
 
-# cpp 
+## cpp 
 
 * template: attempt to match template angle brackets `<:>`.  Best effort- this often doesn't work, as parsing C++ with regular expressions is impossible.
