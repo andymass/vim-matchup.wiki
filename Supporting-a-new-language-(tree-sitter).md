@@ -16,6 +16,16 @@ A straightforward example to define `#if:#else:#endif` matching of the C pre-pro
 Note that the syntax for mids is different from that of open, scope, and close, since you can provide multiple suffixed by `.1`, `.2`, etc.
 If your language construct does not have mids then you don't need to provide them, but if you do they must be numbered, even if there's only one.
 
+Sometimes there is no end to match in your language construct.  In these cases, match-up uses the @scope to determine where the end is.  You don't need to specify it.  However, it doesn't make much sense to omit both the mid and the end, since match-up won't be able to "match" only one thing.
+
+Example (python):
+```
+(if_statement
+  "if" @open.if
+  alternative: (elif_clause "elif" @mid.if.1)?
+  alternative: (else_clause "else" @mid.if.2)?) @scope.if
+```
+
 ## Skips
 
 Sometimes it is impossible for match-up to tell that syntax shouldn't be matched (usually comments and inside strings).  For these cases, you can provide a `@skip` definition, elements matching this will be ignored.
