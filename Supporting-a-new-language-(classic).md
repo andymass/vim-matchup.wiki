@@ -108,7 +108,7 @@ back to where you started.
 
 On top of matchit compatibility, match-up provides a few extensions to support additional languages.
 
-### g expressions
+### \g expressions
 
 In your regular expressions, you can use the `\g{}` pseudo-atom to give special handling.  This is entirely a match-up extension; vim's regex engine does not define `\g` in regular expressions.  The syntax is as follows:
 
@@ -120,7 +120,7 @@ Currently, two such tags are possible:
 
 * `\g{syn;+offset;group}` and `\g{syn;-offset;!group}`.  This is experimental.  When matching, disambiguate two matches by the syntax group under the match position.  The offset is how many bytes from the match position to grab the syntax.  In the first alternative, the group must match the regular expression `group`.  In the second, with `!`, the group must _not_ match the regular expression `group`.
 
-### midmap
+### The midmap
 
 Some languages have blocks that mids can be in but are not distinguishable by the end marker.  As an example, consider a language with `function:return:end` and `if:end` and the following snippet:
 
