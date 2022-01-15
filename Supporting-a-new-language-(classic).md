@@ -112,7 +112,7 @@ On top of matchit compatibility, match-up provides a few extensions to support a
 
 In your regular expressions, you can use the `\g{}` pseudo-atom to give special handling.  This is entirely a match-up extension; vim's regex engine does not define `\g` in regular expressions.  The syntax is as follows:
 
-    /\g{tag:arg;arg}/
+    /\g{tag;arg1;arg2}/
 
 Currently, two such tags are possible:
 
