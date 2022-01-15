@@ -1,6 +1,6 @@
 ## The match up wiki
 
-Currently, match-up has support for two matching engines: _classic_ which is based on match_words and is compatible with matchit and _tree-sitter_ which has support for additional languages but is only possible in neovim currently.  
+Currently, match-up has support for two matching engines: _classic_ which is based on match_words and is compatible with matchit and _tree-sitter_ which has support for additional languages but is only possible in neovim (for now..).  
 
 Note: you can actually use _both_ engines at the same time by setting `include_match_words` to `true` in the matchup section of `nvim-treesitter.configs.setup`.
 
