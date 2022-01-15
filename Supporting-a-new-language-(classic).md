@@ -38,9 +38,9 @@ definition to a `filetype-plugin` file.
 Tips: Be careful that your initial pattern does not match your final pattern.
 See the example above for the use of word-boundary expressions.  It is usually
 better to use ".\{-}" (as many as necessary) instead of ".*" (as many as
-possible).  See `\{-`.  For example, in the string "<tag>label</tag>", "<.*>"
-matches the whole string whereas "<.\{-}>" and "<[^>]*>" match "<tag>" and
-"</tag>".
+possible).  See `\{-`.  For example, in the string `"<tag>label</tag>"`, `"<.*>"`
+matches the whole string whereas `"<.\{-}>"` and `"<[^>]*>"` match `"<tag>"` and
+`"</tag>"`.
 
 ## Spaces
 
@@ -103,6 +103,47 @@ so that "%" can bounce between matching "<" and ">" pairs or (starting on
 "tag" or "/tag") between matching tags.  Without the `\@<=`, the script would
 bounce from "tag" to the "<" in "</tag>", and another "%" would not take you
 back to where you started.
+
+## match-up extensions
+
+On top of matchit compatibility, match-up provides a few extensions to support additional languages.
+
+### g expressions
+
+In your regular expressions, you can use the `\g{}` pseudo-atom to give special handling.  This is entirely a match-up extension; vim's regex engine does not define `\g` in regular expressions.  The syntax is as follows:
+
+    /\g{tag:arg;arg}/
+
+Currently, two such tags are possible:
+
+* `\g{hlend}` terminates highlighting at this place in the regex.  This is similar to but distinct from `\ze`, since this would also terminate the match for the purposes of motions and text objects.  I.e., `hlend` only applies to highlighting.
+
+* `\g{syn;+offset;group}` and `\g{syn;-offset;!group}`.  This is experimental.  When matching, disambiguate two matches by the syntax group under the match position.  The offset is how many bytes from the match position to grab the syntax.  In the first alternative, the group must match the regular expression `group`.  In the second, with `!`, the group must _not_ match the regular expression `group`.
+
+### midmap
+
+Some languages have blocks that mids can be in but are not distinguishable by the end marker.  As an example, consider a language with `function:return:end` and `if:end` and the following snippet:
+
+```
+function foo(x)
+    if x
+        return -1
+    end
+end
+``` 
+
+In matchit, the `return` will be incorrectly matched with `if`/`end` since it simply takes the nearest block.  In match-up however, we have a special option `b:match_midmap` to fix this.  It is specified in a list of pairs as follows (for example, in ruby):
+
+```
+let b:match_midmap = [
+      \ ['rubyRepeat', 'next'],
+      \ ['rubyDefine', 'return'],
+      \]
+```
+
+The first element of each pair is the syntax group which must be present on the block to consider the return matching it.  Suppose `if` were to match with `return` without the midmap, but `if` does not have the group `rubyDefine`.  Then it would be struck, and match-up would instead match the next outer group (repeating this process as many times as necessary).
+
+As it is syntax group based, this mechanism only works and is only required in classic matching.
 
 ## Reference
 
