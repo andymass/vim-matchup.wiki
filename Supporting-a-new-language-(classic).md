@@ -1,6 +1,29 @@
+Note: match-up offers utility functions to make managing `b:match_words` easier.
+When placed in an autocommand or in a file
+`after/ftplugin/{&filetype}.vim`, they can be used to customize the matching
+regular expressions for a particular file type.
+
+`matchup#util#append_match_words`:
+
+```vim
+call matchup#util#append_match_words('some:words')
+```
+
+Adds a set of patterns to `b:match_words`, adding a comma if necessary.  Use this instead of concatenating directly.
+
+`matchup#util#patch_match_words`:
+
+```vim
+call matchup#util#patch_match_words(before, after)
+```
+
+This function replaces the literal string in `before` contained in `b:match_words`
+with the literal string in `after`.
+
+## Match words
+
 In order for match-up to support a new language, you must define a suitable
-pattern for `b:match_words`.  
-If your language has a
+pattern for `b:match_words`.  If your language has a
 complicated syntax, or many keywords, you will need to know something about
 vim's `regular-expression`s.
 
@@ -124,7 +147,7 @@ Currently, two such tags are possible:
 
 Some languages have blocks that mids can be in but are not distinguishable by the end marker.  As an example, consider a language with `function:return:end` and `if:end` and the following snippet:
 
-```
+```ruby
 function foo(x)
     if x
         return -1
@@ -134,7 +157,7 @@ end
 
 In matchit, the `return` will be incorrectly matched with `if`/`end` since it simply takes the nearest block.  In match-up however, we have a special option `b:match_midmap` to fix this.  It is specified in a list of pairs as follows (for example, in ruby):
 
-```
+```vim
 let b:match_midmap = [
       \ ['rubyRepeat', 'next'],
       \ ['rubyDefine', 'return'],
