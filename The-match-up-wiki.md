@@ -1,4 +1,6 @@
-## Recipes
+## Recipes (classic)
+
+To use new patterns, you can use an `autocmd FileType` in your vimrc/init.vim or create an "ftplugin" file in your configuration, e.g., `~/.vim/after/ftplugin/css.vim`.
 
 ### javascript comments
 
