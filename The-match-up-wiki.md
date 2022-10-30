@@ -1,4 +1,14 @@
-## The match up wiki
+## Recipes
+
+### javascript comments
+
+    au FileType css,javascript call matchup#util#append_match_words('/\*:\*/')
+
+### apache httpd.conf
+
+    au FileType apache let b:match_words = '<:>,<\@<=\([^ \t>/]\+\):<\@<=/\1\g{hlend}>'
+
+## Engines
 
 Currently, match-up has support for two matching engines: _classic_ which is based on match_words and is compatible with matchit and _tree-sitter_ which has support for additional languages but is only possible in neovim (for now..).  
 
