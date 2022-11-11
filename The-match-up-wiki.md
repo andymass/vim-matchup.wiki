@@ -14,11 +14,13 @@ To use new patterns, you can use an `autocmd FileType` in your vimrc/init.vim or
 
 Place in a file called `~/.vim/after/ftplugin/{my_filetype}.vim`:
 
-    let s:block_start = '\(define\|block\|with\|range\|if\)'
-    call matchup#util#append_match_words(
-           \ '{{-\?\s*' . s:block_start . '.\{-}\s*-\?}}'
-           \ . ':{{-\?\s*end\s*-\?}}')
-    call matchup#util#append_match_words('{{:}}')
+```vim
+let s:block_start = '\(define\|block\|with\|range\|if\)'
+call matchup#util#append_match_words(
+       \ '{{-\?\s*' . s:block_start . '.\{-}\s*-\?}}'
+       \ . ':{{-\?\s*end\s*-\?}}')
+call matchup#util#append_match_words('{{:}}')
+```
 
 ## Engines
 
