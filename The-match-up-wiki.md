@@ -10,6 +10,16 @@ To use new patterns, you can use an `autocmd FileType` in your vimrc/init.vim or
 
     au FileType apache let b:match_words = '<:>,<\@<=\([^ \t>/]\+\):<\@<=/\1\g{hlend}>'
 
+### hugo
+
+Place in a file called ~/.vim/after/ftplugin/{my_filetype}.vim:
+
+    let s:block_start = '\(define\|block\|with\|range\|if\)'
+    call matchup#util#append_match_words(
+          \ '{{-\?\s*' . s:block_start . '.\{-}\s*-\?}}'
+          \ . ':{{-\?\s*end\s*-\?}}')
+     call matchup#util#append_match_words('{{:}}')
+
 ## Engines
 
 Currently, match-up has support for two matching engines: _classic_ which is based on match_words and is compatible with matchit and _tree-sitter_ which has support for additional languages but is only possible in neovim (for now..).  
